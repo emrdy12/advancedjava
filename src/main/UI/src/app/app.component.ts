@@ -18,6 +18,8 @@ export class AppComponent implements OnInit{
   welcomeMessageEn$!: Observable<string>
   welcomeMessageFr$!: Observable<string>
 
+  presentationTimes$!: Observable<string>
+
   constructor(private httpClient:HttpClient){}
 
   private baseURL:string='http://localhost:8080';
@@ -35,6 +37,8 @@ export class AppComponent implements OnInit{
 
       this.welcomeMessageEn$ = this.httpClient.get(this.baseURL + "/welcome/?lang=en-US", {responseType: "text"})
       this.welcomeMessageFr$ = this.httpClient.get(this.baseURL + "/welcome/?lang=fr-CA", {responseType: "text"})
+
+      this.presentationTimes$ = this.httpClient.get(this.baseURL + "/presentation", {responseType: "text"})
 
       this.roomsearch= new FormGroup({
         checkin: new FormControl(' '),
